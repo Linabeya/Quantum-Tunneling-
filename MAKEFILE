@@ -1,0 +1,2 @@
+CC = gcc
+CFLAGS = -W -Wall -Wextra -fanalyzer -pedantic
