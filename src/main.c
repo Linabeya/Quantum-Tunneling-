@@ -24,7 +24,7 @@ int main()
     normalize(psi, dx);
     potential(V, x, x1, delta);
 
-    FILE *file = fopen("/data/wavepacket.dat", "w");
+    FILE *file = fopen("./data/wavepacket.dat", "w");
     if (file == NULL) {
         perror("fopen");
         return 1;
@@ -36,7 +36,7 @@ int main()
     }
 
     fclose(file);
-    system("gnuplot \"/data/plot.gp\"");
+    system("gnuplot \"./data/plot.gp\"");
     return 0;
 }
 
