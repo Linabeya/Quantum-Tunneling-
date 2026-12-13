@@ -1,4 +1,10 @@
 #include "../include/init.h"
+#include "../include/update.h"
+#include "../include/matrix.h"
+#include <complex.h>
+#include <stdlib.h>
+
+
 
 int main()
 {
@@ -6,8 +12,10 @@ int main()
     const double xmax = 100;
     const double dx = (xmax - xmin)/N;
 
+    const int dt = 2;
+
     //Initial wavefunction parameters
-    int x0 = -60;
+    int x0 = -20;
     double sigma = 5;
     double k0 = 2;
 
@@ -17,12 +25,16 @@ int main()
 
     //Arrays
     double x[N];
-    double V[N]; //potential
-    double complex psi[N];
 
-    initialize(x,psi,dx,x0,sigma,k0,xmin); //initializes a gaussian distribution
+    printf("%lf",dx);
+
+
+
+    double complex *psi = initialize(x,dx,x0,sigma,k0,xmin); //initializes a gaussian distribution
+    double *V = Potential(x, x1, delta); 
     normalize(psi, dx);
-    potential(V, x, x1, delta);
+    complex double **H = Hamiltonian(dx,V, N);
+
 
     FILE *file = fopen("./data/wavepacket.dat", "w");
     if (file == NULL) {
@@ -30,13 +42,32 @@ int main()
         return 1;
     }
 
-    for (int j = 0; j < N; j++) {
-        double density = pow(cabs(psi[j]), 2);
-        fprintf(file, "%.8f %.12f %.8f\n", x[j], density, V[j]);
+    FILE *file2 = fopen("./data/Potential.dat", "w");
+    if (file2 == NULL) {
+        perror("fopen");
+        return 1;
     }
 
+
+
+    for (int j = 0; j < N; j++) 
+    {
+        fprintf(file2, "%.8f %.8f\n", x[j], V[j]/10);
+        //printf("%lf",V[j]);
+    }
+
+
+    
+    solver(psi, H, dt, x, file);
+    free_Matrix(H, N);
+    free(V);
+
     fclose(file);
+    fclose(file2);
     system("gnuplot \"./data/plot.gp\"");
+
+    free(psi);
+
     return 0;
 }
 

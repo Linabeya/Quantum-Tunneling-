@@ -2,15 +2,16 @@
 #define _INIT_H
 
 
-#define N 10000
+#define N 200
+#define Frame_Number 1000
 
 #include <stdio.h>
 #include <stdlib.h>
 #include <math.h>
 #include <complex.h>
 
-void initialize(double *x,complex double *psi, double dx, double x0, double sigma, double k0, double xmin);
-void normalize(complex double *psi, double dx);
-void potential(double *V, double *x, double x1, double delta);
 
+_Complex double *initialize(double *x, double dx, double x0, double sigma, double k0, double xmin);
+void normalize(_Complex double *psi, double dx);
+double *Potential(double *x,double x1,double delta);
 #endif

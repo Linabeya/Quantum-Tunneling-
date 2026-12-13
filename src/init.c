@@ -1,20 +1,26 @@
 #include "../include/init.h"
 
-void initialize(double *x,complex double *psi, double dx, double x0, double sigma, double k0, double xmin)
+_Complex double *initialize(double *x, double dx, double x0, double sigma, double k0, double xmin)
 {
+    complex double *psi = (complex double*)malloc(N*(sizeof(complex double)));
+    if (psi == NULL)
+    {
+        printf("Matrix Allocation Error");
+        exit(1);
+    }
+
     int j = 0;
 
     x[0] = xmin;
     for (j = 0; j < N; j++)
     {
         x[j] = x[0]+j*dx;
-
+        
         double diff = x[j]-x0;
         double envelope = exp(-(diff*diff)/(4*sigma*sigma));
-
-
         psi[j] = envelope*cexp(I*k0*x[j]);
     }
+    return psi;
 }
 
 void normalize(complex double *psi,double dx)
@@ -40,14 +46,24 @@ void normalize(complex double *psi,double dx)
     }
 }
 
-void potential(double *V, double *x, double x1, double delta)
+double *Potential(double *x,double x1,double delta)
 {
-    int i = 0;
-    for (i = 0; i<N; i++)
+    double *V = (double*)malloc(N*(sizeof(double)));
+    if (V == NULL)
+    {
+        printf("V Allocation Error");
+        exit(1);
+    }
+    for (int i = 0; i<N; i++)
     {
         if (x[i]> x1-delta/2 && x[i]<x1+delta/2)
         {
-            V[i] = 0.5;
+            V[i] = 1.0;
+        }
+        else 
+        {
+            V[i] = 0;
         }
     }
+    return V;
 }

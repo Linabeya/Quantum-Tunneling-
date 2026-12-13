@@ -1,5 +1,5 @@
 CC = gcc
-CFLAGS = -Wall -Wextra -pedantic -std=c99 -Werror=vla
+CFLAGS = -Wall -Wextra -pedantic -std=c99 -Werror=vla 
 LDLIBS  = -lm
 
 #main: main.c
