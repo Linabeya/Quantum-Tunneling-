@@ -1,2 +1,0 @@
-plot './data/Potential.dat' using 1:2 with lines title 'Potential'
-replot './data/wavepacket.dat' using 1:2 with lines title 'Wavepacket'
