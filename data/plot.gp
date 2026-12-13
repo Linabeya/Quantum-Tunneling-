@@ -3,7 +3,7 @@ set term qt title "Quantum Wavepacket Simulation"
 set xlabel 'Position'
 set ylabel 'Probability density'
 
-dt = 0.02
+dt = 0.0005
 N = 1000
 
 do for [i=0:N-1] {

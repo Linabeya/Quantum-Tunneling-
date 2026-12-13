@@ -2,8 +2,8 @@
 #define _INIT_H
 
 
-#define N 200
-#define Frame_Number 1000
+#define N 500
+#define Frame_Number 1400
 
 #include <stdio.h>
 #include <stdlib.h>

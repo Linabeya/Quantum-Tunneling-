@@ -1,7 +1,7 @@
 #include "../include/algorithms.h"
 #include "../include/matrix.h"
 
-void Crank_Nicholson(_Complex double **M1,_Complex double **M2,_Complex double **H, int dt)
+void Crank_Nicholson(_Complex double **M1,_Complex double **M2,_Complex double **H, double dt)
 {
     _Complex double **Id = identity(N);
     _Complex double **Temp1 = CreateMatrix(N);

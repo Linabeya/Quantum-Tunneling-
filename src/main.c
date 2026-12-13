@@ -12,12 +12,12 @@ int main()
     const double xmax = 100;
     const double dx = (xmax - xmin)/N;
 
-    const int dt = 2;
+    const double dt = 2;
 
     //Initial wavefunction parameters
     int x0 = -20;
-    double sigma = 5;
-    double k0 = 2;
+    double sigma = 8;
+    double k0 = 4;
 
     //Potential barrier parameters
     double x1 = 40;
@@ -52,7 +52,7 @@ int main()
 
     for (int j = 0; j < N; j++) 
     {
-        fprintf(file2, "%.8f %.8f\n", x[j], V[j]/10);
+        fprintf(file2, "%.8f %.8f\n", x[j], V[j]);
         //printf("%lf",V[j]);
     }
 

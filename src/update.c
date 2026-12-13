@@ -12,7 +12,7 @@ void write(FILE *file, complex double* psi, double *x)
     }
 }
 
-void solver(_Complex double* psi, _Complex double** H, int dt, double* x, FILE *file)
+void solver(_Complex double* psi, _Complex double** H, double dt, double* x, FILE *file)
 {  
     _Complex double** M1 = CreateMatrix(N);
     _Complex double** M2 = CreateMatrix(N);

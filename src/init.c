@@ -58,7 +58,7 @@ double *Potential(double *x,double x1,double delta)
     {
         if (x[i]> x1-delta/2 && x[i]<x1+delta/2)
         {
-            V[i] = 1.0;
+            V[i] = 0.15;
         }
         else 
         {
