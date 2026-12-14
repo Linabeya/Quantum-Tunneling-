@@ -8,9 +8,9 @@ A numerical simulation of one-dimensional quantum wavepacket dynamics, written i
 
 **Quantum Tunneling** is a computational physics project exploring the numerical evolution of a quantum wavepacket interacting with a potential barrier.
 
-The program solves the time-dependent Schrödinger equation numerically, allowing the user to investigate wavepacket propagation, reflection and quantum tunneling.
+The program solves the time-dependent Schrödinger equation numerically, allowing the user to observe wavepacket propagation, reflection and quantum tunneling.
 
-Written in C, the project implements its own numerical routines, including the Crank–Nicolson time integration scheme and the Thomas algorithm for solving tridiagonal linear systems.
+Written in C, the project implements its own numerical solver, using the Crank–Nicolson time integration scheme and the Thomas algorithm for solving tridiagonal linear systems.
 
 ## Features
 
@@ -184,9 +184,9 @@ The resulting data can be visualized using the provided Gnuplot scripts.
 The project includes both direct plotting and animated GIF generation.
 
 ## Future Improvements
-
-- Support for additional potential profiles.
+- cleaning up code
 - Improved simulation performance.
+- Support for additional potential profiles.
 - More visualization options.
 - Extension to additional spatial dimensions.
 
