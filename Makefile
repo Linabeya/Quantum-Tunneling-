@@ -23,7 +23,7 @@ DEPS = $(OBJECTS:.o=.d) $(MAIN_OBJ:.o=.d)
 
 .PHONY: all clean
 
-all: bin/$(APP_EXE) 
+all: bin/$(APP_EXE)
 
 
 bin/$(APP_EXE): $(OBJECTS) $(MAIN_OBJ) | bin
@@ -37,7 +37,10 @@ build bin :
 	mkdir -p $@
 
 
-clean:
+clean_all:
 	rm -rf build bin 
+
+clean:
+	rm -rf build
 
 -include $(DEPS)

@@ -84,9 +84,6 @@ _Complex double **Hamiltonian(double dx,double*V, int size)
             H[i-1][i] = -alpha;
             H[i][i-1] = -alpha;
         }
-
-        if (!isfinite(V[i]))
-            printf("NaN in potential at index %d, x = %d\n", i, i);
     }
     return H;
 }

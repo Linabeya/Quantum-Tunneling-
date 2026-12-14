@@ -1,39 +1,45 @@
-#include "../include/init.h"
-#include "../include/update.h"
+#include "../include/simulation.h"
 #include "../include/matrix.h"
+#include "../include/config.h"
+
 #include <complex.h>
 #include <stdlib.h>
 
 
 
 int main()
-{
-    const double xmin = -100;
-    const double xmax = 100;
-    const double dx = (xmax - xmin)/N;
+{       
+    Config cfg;
+    read_config("./config/simulation.conf", &cfg);
 
-    const double dt = 2;
+    int Nx = cfg.NX;
+    int Nt = cfg.NT;
+
+    const double xmin = cfg.XMIN;
+    const double xmax = cfg.XMAX;
+
+    const double dx = (xmax - xmin)/Nx;
+    const double dt = cfg.DT;
 
     //Initial wavefunction parameters
-    int x0 = -20;
-    double sigma = 8;
-    double k0 = 4;
+    int x0 = cfg.X0;
+    double sigma = cfg.SIGMA;
+    double k0 = cfg.K0;
 
     //Potential barrier parameters
-    double x1 = 40;
-    double delta = 10;
+    double Vm = cfg.V0; 
+    double x1 = cfg.X1;
+    double delta = cfg.DELTA;
+
+    char gif_options[2][50] = {"gnuplot \"./scripts/plot.gp\"","gnuplot \"./scripts/make_gif.gp\""};
 
     //Arrays
-    double x[N];
+    double *X = Space(Nx, dx, xmin);
+    double *V = Potential(Vm, X, x1, delta, Nx); 
+    double complex *psi = initialize(X,x0,sigma,k0, Nx); //initializes a gaussian distribution
+    normalize(psi, dx, Nx);
+    complex double **H = Hamiltonian(dx,V, Nx);
 
-    printf("%lf",dx);
-
-
-
-    double complex *psi = initialize(x,dx,x0,sigma,k0,xmin); //initializes a gaussian distribution
-    double *V = Potential(x, x1, delta); 
-    normalize(psi, dx);
-    complex double **H = Hamiltonian(dx,V, N);
 
 
     FILE *file = fopen("./data/wavepacket.dat", "w");
@@ -48,23 +54,21 @@ int main()
         return 1;
     }
 
-
-
-    for (int j = 0; j < N; j++) 
+    for (int j = 0; j < Nx; j++) 
     {
-        fprintf(file2, "%.8f %.8f\n", x[j], V[j]);
+        fprintf(file2, "%.8f %.8f\n", X[j], V[j]);
         //printf("%lf",V[j]);
     }
 
 
     
-    solver(psi, H, dt, x, file);
-    free_Matrix(H, N);
+    solver(psi, H, dt, X, file, Nx, Nt);
+    free_Matrix(H, Nx);
     free(V);
 
     fclose(file);
     fclose(file2);
-    system("gnuplot \"./data/plot.gp\"");
+    system(gif_options[cfg.gif]);
 
     free(psi);
 
